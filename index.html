@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-key="doc_title">Annie | 應用資料科學家</title>
+    <title data-i18n-key="doc_title">Annie Chen | Systems Analysis &amp; Technical Delivery</title>
+    <meta name="description" content="Annie Chen’s portfolio of systems analysis, EDI integration, Python automation, and technical delivery.">
     <script 
   src="https://www.paypal.com/sdk/js?client-id=BAAotkcRAnJ2MNRXr3vrfBMzJlY42dbWw3qyJiKoHX8-vKXGYVo6UERgFEqd4T5ZYhnxb9CQHxN2mzxbJs&components=hosted-buttons&disable-funding=venmo&currency=USD">
 </script>
@@ -229,6 +230,25 @@
             width: 100%;
         }
         
+        /* Portfolio layout; existing assistant styles are kept above. */
+        body { background: #fcfaf6; color: #1f2937; }
+        .accent-text { color: #9a3815; }
+        main section[id] { scroll-margin-top: 5rem; }
+        .portfolio-hero { background: radial-gradient(ellipse at top right, #f6e7da, transparent 55%), #fcfaf6; padding: clamp(7.5rem,14vw,11rem) 0 clamp(3.75rem,8vw,7rem); }
+        .portfolio-shell { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+        .portfolio-kicker { color: #9a3815; font-size: .82rem; letter-spacing: .09em; font-weight: 700; line-height: 1.5; }
+        .portfolio-title { font-size: clamp(2.4rem, 6vw, 4.7rem); line-height: 1.09; font-weight: 700; letter-spacing: -.045em; overflow-wrap: break-word; }
+        .portfolio-cta { display: inline-block; border-radius: .55rem; padding: .76rem 1rem; font-weight: 600; }
+        .portfolio-primary { background: #9a3815; color: #fff; }
+        .portfolio-primary:hover { background: #783015; }
+        .portfolio-secondary { border: 1px solid #bc9e8b; color: #71351f; background: #fff9f4; }
+        .portfolio-panel { background: #fff; border: 1px solid #e9dfd6; border-radius: 1rem; box-shadow: 0 12px 34px #62462b0d; }
+        .case-step { background: #f7eae1; color: #67321b; padding: .4rem .65rem; border-radius: .5rem; font-size: .84rem; font-weight: 600; }
+        .case-result { background: #fcf5ee; border-left: 3px solid #9a3815; color: #573220; padding: .8rem 1rem; }
+        .timeline::before { left: 8px; }
+        .timeline-dot { left: 8px; }
+        a:focus-visible, button:focus-visible { outline: 3px solid #9a3815; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto!important; } *, *::before, *::after { transition-duration: 0s!important; } }
     </style>
 </head>
 <body class="antialiased">
@@ -238,208 +258,131 @@
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#home" class="text-2xl font-bold accent-text">Annie</a>
             <div class="hidden md:flex items-center space-x-8">
-                <a href="#about" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_about">關於我</a>
-                <a href="#skills" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_skills">技能</a>
-                <a href="#projects" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_projects">專案</a>
-                <a href="#qualification" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_journey">經歷</a>
-                <a href="#contact" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_contact">聯絡我</a>
+                <a href="#about" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_about">About</a>
+                <a href="#projects" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_projects">Case Studies</a>
+                <a href="#skills" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_skills">Skills</a>
+                <a href="#qualification" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_journey">Experience</a>
+                <a href="#contact" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_contact">Contact</a>
             </div>
             <div class="flex items-center">
-                <div id="lang-switcher" class="lang-switcher mr-6">
+                <button type="button" id="lang-switcher" class="lang-switcher mr-3" aria-label="Switch to Chinese">
                     <i class="fas fa-globe"></i>
-                    <span id="lang-text">EN</span>
-                </div>
+                    <span id="lang-text">中</span>
+                </button>
                 <a href="https://github.com/chikuku" target="_blank" class="hidden md:block bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2 rounded-full transition-transform hover:scale-105" data-i18n-key="nav_github_button">
                     GitHub
                 </a>
-                <button id="mobile-menu-button" class="md:hidden text-2xl text-gray-800 ml-4">
+                <button type="button" id="mobile-menu-button" class="md:hidden text-2xl text-gray-800 ml-4" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </nav>
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4 space-y-2 border-t border-gray-200">
-            <a href="#about" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_about">關於我</a>
-            <a href="#skills" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_skills">技能</a>
-            <a href="#projects" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_projects">專案</a>
-            <a href="#qualification" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_journey">經歷</a>
-            <a href="#contact" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_contact">聯絡我</a>
+            <a href="#about" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_about">About</a>
+            <a href="#projects" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_projects">Case Studies</a>
+            <a href="#skills" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_skills">Skills</a>
+            <a href="#qualification" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_journey">Experience</a>
+            <a href="#contact" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_contact">Contact</a>
             <a href="https://github.com/chikuku" target="_blank" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_github_button">GitHub</a>
         </div>
     </header>
 
     <main>
-        <!--=============== 首頁 / Hero Section ===============-->
-        <section id="home" class="hero-section">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto">
-                    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight" data-i18n-key="hero_greeting">
-                        你好，我是 <span class="accent-text">Annie</span>
-                    </h1>
-                    <h2 class="text-2xl md:text-3xl font-semibold mt-4 mb-8 text-gray-600" data-i18n-key="hero_subtitle">
-                        應用資料科學家 | Applied Data Scientist
-                    </h2>
-                    <p class="text-lg text-gray-500 max-w-2xl mx-auto" data-i18n-key="hero_description">
-                        我專精於打造端到端的數據解決方案。從資料收集、清理、分析，到機器學習模型的雲端或本地部署，我具備完整的實戰經驗。
-                    </p>
-                    <div class="mt-10 flex justify-center items-center space-x-6">
-                        <a href="https://www.linkedin.com/in/yingtzu-chen/" target="_blank" class="text-gray-500 hover:text-orange-500 transition-colors">
-                            <i class="fab fa-linkedin text-4xl"></i>
-                        </a>
-                        <a href="https://github.com/chikuku" target="_blank" class="text-gray-500 hover:text-orange-500 transition-colors">
-                            <i class="fab fa-github text-4xl"></i>
-                        </a>
-                        <a href="mailto:annichenyt@gmail.com" class="text-gray-500 hover:text-orange-500 transition-colors">
-                            <i class="fas fa-envelope text-4xl"></i>
-                        </a>
+        <section id="home" class="portfolio-hero">
+            <div class="portfolio-shell grid lg:grid-cols-3 gap-10 items-center">
+                <div class="lg:col-span-2">
+                    <p class="portfolio-kicker mb-4" data-i18n-key="hero_kicker">ANNIE CHEN  /  PORTFOLIO</p>
+                    <h1 class="portfolio-title text-gray-900" data-i18n-key="hero_greeting">I turn operational needs into <span class='accent-text'>working software.</span></h1>
+                    <p class="mt-6 font-semibold text-xl text-gray-800" data-i18n-key="hero_subtitle">Systems Analysis · Integration · Technical Delivery</p>
+                    <p class="mt-4 text-lg text-gray-700 max-w-2xl" data-i18n-key="hero_description">I work with users and IT teams to improve workflows, translate requirements into system changes, and build Python tools for repetitive work.</p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#projects" class="portfolio-cta portfolio-primary" data-i18n-key="hero_work">Explore case studies</a>
+                        <a href="#qualification" class="portfolio-cta portfolio-secondary" data-i18n-key="hero_experience">View experience</a>
                     </div>
+                </div>
+                <aside class="portfolio-panel p-7">
+                    <h2 class="portfolio-kicker mb-5" data-i18n-key="hero_side_title">How I work</h2>
+                    <ol class="space-y-4 text-gray-800">
+                        <li class="flex items-start gap-3"><span class="accent-text font-bold" aria-hidden="true">01</span><span data-i18n-key="hero_side_1">Understand the workflow</span></li>
+                        <li class="flex items-start gap-3"><span class="accent-text font-bold" aria-hidden="true">02</span><span data-i18n-key="hero_side_2">Design or build the change</span></li>
+                        <li class="flex items-start gap-3"><span class="accent-text font-bold" aria-hidden="true">03</span><span data-i18n-key="hero_side_3">Test it with the people who use it</span></li>
+                    </ol>
+                </aside>
+            </div>
+        </section>
+
+        <section id="about" class="py-14 md:py-20">
+            <div class="portfolio-shell portfolio-panel px-6 py-8 md:p-10 grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6" data-i18n-key="about_title">About Me</h2>
+                    <p class="text-lg text-gray-700 mb-4" data-i18n-key="about_p1">I’m Annie, a Data Analyst at SMS InfoComm (Wistron). I help warehouse and repair teams clarify how their systems should work, then partner with IT on changes, integrations, and user acceptance testing.</p>
+                    <p class="text-lg text-gray-700" data-i18n-key="about_p2">I’m drawn to work where I can both shape the solution and build something myself. I’ve made web prototypes with Adobe XD, Bootstrap, and Django. As a founder, I researched customer needs and developed products for retail sale.</p>
+                </div>
+                <figure class="flex flex-col items-center gap-3 text-center">
+                    <img src="https://avatars.githubusercontent.com/u/33898431?v=4" alt="" width="176" height="176" loading="lazy" class="rounded-full shadow w-44 h-44 object-cover">
+                    <figcaption class="text-sm text-gray-600" data-i18n-key="about_caption">A little wool-felt piece I made.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="projects" class="py-14 md:py-20 bg-white">
+            <div class="portfolio-shell">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3" data-i18n-key="projects_title">Selected Case Studies</h2>
+                <p class="text-lg text-gray-700 mb-9" data-i18n-key="case_intro">Two examples of how I improve real workflows. The examples below use no customer data.</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <article class="portfolio-panel p-6 md:p-8 flex flex-col">
+                        <p class="portfolio-kicker mb-3" data-i18n-key="uat_label">01 / WORKFLOW AUTOMATION</p>
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-3" data-i18n-key="uat_title">Automating UAT Ticket Creation</h3>
+                        <p class="text-gray-700 mb-5" data-i18n-key="uat_desc">I built a Python tool to create tickets for warehouse user acceptance testing. I kept a manual review step so I could check the details instead of trusting every generated ticket.</p>
+                        <ol class="flex flex-wrap gap-2 mb-5"><li class="case-step" data-i18n-key="uat_step1">Test inputs</li><li class="case-step" data-i18n-key="uat_step2">Generate tickets</li><li class="case-step" data-i18n-key="uat_step3">Review manually</li></ol>
+                        <p class="case-result mt-auto" data-i18n-key="uat_result">About one-third less time spent creating tickets in my own workflow (estimate).</p>
+                    </article>
+                    <article class="portfolio-panel p-6 md:p-8 flex flex-col">
+                        <p class="portfolio-kicker mb-3" data-i18n-key="edi_label">02 / SYSTEMS INTEGRATION</p>
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-3" data-i18n-key="edi_title">Mapping Warehouse Data for EDI</h3>
+                        <p class="text-gray-700 mb-5" data-i18n-key="edi_desc">I aligned requirements with U.S. operations and mapped internal warehouse location codes to the identifiers used in electronic data interchange (EDI). Multiple internal codes could map to one external ID.</p>
+                        <ol class="flex flex-wrap gap-2 mb-5"><li class="case-step" data-i18n-key="edi_step1">Internal codes</li><li class="case-step" data-i18n-key="edi_step2">Mapping rules</li><li class="case-step" data-i18n-key="edi_step3">External IDs</li></ol>
+                        <p class="case-result mt-auto" data-i18n-key="edi_result">I owned the mapping and requirements alignment for the U.S. side.</p>
+                    </article>
+                </div>
+                <article class="mt-8 border-t border-gray-200 pt-6 max-w-3xl">
+                    <p class="portfolio-kicker mb-2" data-i18n-key="data_label">EARLIER DATA PROJECT</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-i18n-key="data_title">Credit Rating Classification</h3>
+                    <p class="text-gray-700" data-i18n-key="data_desc">I compared several classification models on a public dataset. Random forest performed best in my tests, with 81% accuracy.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills" class="py-14 md:py-20">
+            <div class="portfolio-shell">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3" data-i18n-key="skills_title">What I Work With</h2>
+                <p class="text-lg text-gray-700 mb-9" data-i18n-key="skills_subtitle">The tools and practices I use to take a change from requirements to validation.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <article class="portfolio-panel p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-snug" data-i18n-key="skill_cat1_title">Systems Analysis</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700"><li class="leading-relaxed" data-i18n-key="skill1a">Requirements and business rules</li><li class="leading-relaxed" data-i18n-key="skill1b">Workflow and data mapping</li><li class="leading-relaxed" data-i18n-key="skill1c">Cross-functional design discussions</li></ul>
+                    </article>
+                    <article class="portfolio-panel p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-snug" data-i18n-key="skill_cat2_title">Integration &amp; Automation</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700"><li class="leading-relaxed" data-i18n-key="skill2a">Python · SQL · PostgreSQL</li><li class="leading-relaxed" data-i18n-key="skill2b">REST APIs · EDI · n8n</li><li class="leading-relaxed" data-i18n-key="skill2c">Data validation and automation scripts</li></ul>
+                    </article>
+                    <article class="portfolio-panel p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-snug" data-i18n-key="skill_cat3_title">Testing &amp; Delivery</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700"><li class="leading-relaxed" data-i18n-key="skill3a">UAT planning and execution</li><li class="leading-relaxed" data-i18n-key="skill3b">Test data and issue triage</li><li class="leading-relaxed" data-i18n-key="skill3c">Process documentation and training</li></ul>
+                    </article>
+                    <article class="portfolio-panel p-5">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-snug" data-i18n-key="skill_cat4_title">Prototyping &amp; Reporting</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700"><li class="leading-relaxed" data-i18n-key="skill4a">Web prototypes: Adobe XD · Bootstrap · Django</li><li class="leading-relaxed" data-i18n-key="skill4b">AI prototypes: Flowise · RAG</li><li class="leading-relaxed" data-i18n-key="skill4c">Reporting: Power BI · Tableau</li></ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!--=============== About Me ===============-->
-        <section id="about" class="py-20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12" data-i18n-key="about_title">關於我</h2>
-                <div class="grid md:grid-cols-3 gap-10 items-center">
-                    <div class="md:col-span-1 flex justify-center">
-                        <img src="https://avatars.githubusercontent.com/u/33898431?v=4" alt="關於我照片" class="rounded-full shadow-xl w-64 h-64 object-cover aspect-square">
-                    </div>
-                    <div class="md:col-span-2">
-                        <p class="text-lg text-gray-600 mb-6" data-i18n-key="about_p1">
-                            對利用資料科學處理問題充滿熱情，擁有與跨領域團隊合作的工作經驗。
-                        </p>
-                        <p class="text-lg text-gray-600 mb-8" data-i18n-key="about_p2">
-                            我在資料分析、資料庫管理和雲端運算方面擁有扎實的基礎。我渴望運用我的學術知識和專案經驗，為一個充滿活力的團隊做出貢獻，並解決真實世界的數據挑戰。
-                        </p>
-                        <div class="flex flex-wrap gap-8">
-                            <div class="text-center ">
-                                <span class="text-4xl font-bold accent-text">3+</span>
-                                <p class="text-gray-500 mt-1" data-i18n-key="about_exp">年經驗</p>
-                            </div>
-                            <div class="text-center">
-                                <span class="text-4xl font-bold accent-text">10+</span>
-                                <p class="text-gray-500 mt-1" data-i18n-key="about_projects">個已完成專案</p>
-                            </div>
-                        <!--    <div class="text-center">
-                                <span class="text-4xl font-bold accent-text">2+</span>
-                                <p class="text-gray-500 mt-1" data-i18n-key="about_companies">間曾任職公司</p>
-                            </div>
-                        </div> -->
-                        <!-- <div class="mt-10">
-                            <a href="#" class="border-2 border-orange-500 text-orange-500 font-semibold py-3 px-8 rounded-full hover:bg-orange-500 hover:text-white transition-all" data-i18n-key="about_cv_button">
-                                下載履歷 <i class="fas fa-download ml-2"></i>
-                            </a>
-                        </div> -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--=============== Skills ===============-->
-        <section id="skills" class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4" data-i18n-key="skills_title">專業技能</h2>
-                <p class="text-center text-gray-500 mb-12" data-i18n-key="skills_subtitle">我所熟悉的技術與工具</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    <!-- Category 1 -->
-                    <div class="skill-category-card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n-key="skill_cat1_title">程式語言</h3>
-                        <ul class="space-y-3 text-gray-600">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>Python (Pandas, Numpy, Django)</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>Git (Version Control)</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>SQL</span></li>
-                        </ul>
-                    </div>
-                    <!-- Category 2 -->
-                    <div class="skill-category-card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n-key="skill_cat2_title">Machine Learning & AI</h3>
-                        <ul class="space-y-3 text-gray-600">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>ML Algorithms</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>A/B Testing</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>LLM Orchestration</span></li>
-                        </ul>
-                    </div>
-                    <!-- Category 3 -->
-                    <div class="skill-category-card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n-key="skill_cat3_title">Data & Analytics</h3>
-                        <ul class="space-y-3 text-gray-600">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>Data Visualization (Tableau)</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>ETL & Data Pipelines</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>Statistical Analysis</span></li>
-                        </ul>
-                    </div>
-                    <!-- Category 4 -->
-                    <div class="skill-category-card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n-key="skill_cat4_title">Infrastructure</h3>
-                        <ul class="space-y-3 text-gray-600">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>Cloud (AWS)</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>Docker & CI/CD</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mt-1 mr-3"></i><span>System Architecture</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--=============== Projects ===============-->
-        <section id="projects" class="py-20">
-             <div class="container mx-auto px-6">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12" data-i18n-key="projects_title">專案作品</h2>
-                
-                <!-- Professional Projects -->
-                <h3 class="text-2xl font-bold text-gray-800 mb-8" data-i18n-key="projects_prof_title">職業專案</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-                    <!-- Project 1 -->
-                    <div class="project-card p-6 rounded-lg flex flex-col">
-                        <div class="flex-grow">
-                            <h4 class="text-xl font-bold text-gray-900 mb-2 flex items-center">
-                                <i class="fas fa-credit-card text-orange-500 mr-3"></i>
-                                <span data-i18n-key="prof_proj1_title">信用卡使用者信用預測</span>
-                            </h4>
-                            <p class="text-gray-600 mb-4" data-i18n-key="prof_proj1_desc">使用 Kaggle 十萬筆記錄的資料集，建立、訓練並調優監督式分類模型，以預測使用者信用評級。專案涵蓋數據前處理、探索性資料分析(EDA)，並訓練了多種算法，最終以隨機森林達到最佳的0.81準確率。</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="tech-tag">Scikit-learn</span>
-                                <span class="tech-tag">Pandas</span>
-                                <span class="tech-tag">Matplotlib</span>
-                            </div>
-                        </div>
-                        <div class="mt-auto">
-                            <a href="#" class="font-bold text-orange-500 hover:underline inline-flex items-center">
-                                <i class="fab fa-github mr-2"></i>
-                                <span data-i18n-key="project_code_button">Code</span>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Project 2 has not finish -->
-                    <!-- <div class="project-card p-6 rounded-lg flex flex-col">
-                        <div class="flex-grow">
-                            <h4 class="text-xl font-bold text-gray-900 mb-2 flex items-center">
-                                <i class="fas fa-lightbulb text-orange-500 mr-3"></i>
-                                <span data-i18n-key="prof_proj2_title">Placeholder Project Title</span>
-                            </h4>
-                            <p class="text-gray-600 mb-4" data-i18n-key="prof_proj2_desc">This is a placeholder for your future project. You can edit this text to describe your work, the technologies used, and the outcomes achieved.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="tech-tag">Tech 1</span>
-                                <span class="tech-tag">Tech 2</span>
-                                <span class="tech-tag">Tech 3</span>
-                            </div>
-                        </div>
-                        <div class="mt-auto">
-                            <a href="#" class="font-bold text-orange-500 hover:underline inline-flex items-center">
-                                <i class="fab fa-github mr-2"></i>
-                                <span data-i18n-key="project_code_button">Code</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-        </section>
-        Project 2 --> 
-        </section>
         <section id="Featured projects" class="py-20">
             <div class="container mx-auto px-6">        
                 <!-- Featured Project -->
-                <h2 class="text-2xl font-bold text-gray-800 mb-4" data-i18n-key="projects_feat_title">Feature Project 特色專案</h3>
+                <h2 class="text-2xl font-bold text-gray-800 mb-4" data-i18n-key="projects_feat_title">Feature Project 特色專案</h2>
                 <div id="chatbot" class="bg-white p-8 rounded-lg shadow-xl">
                     <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-4" data-i18n-key="chatbot_title">Chat With AI</h2>
                     <p class="text-center text-gray-500 mb-8 max-w-3xl mx-auto" data-i18n-key="chatbot_subtitle">
@@ -510,13 +453,13 @@
                 <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4" data-i18n-key="contact_title">聯絡我</h2>
                 <p class="text-center text-gray-500 mb-8" data-i18n-key="contact_subtitle">有任何專案想法嗎？讓我們聊聊！</p>
                 <div class="flex justify-center items-center space-x-6">
-                    <a href="https://www.linkedin.com/in/yingtzu-chen/" target="_blank" class="text-gray-500 hover:text-orange-500 transition-colors">
+                    <a href="https://www.linkedin.com/in/yingtzu-chen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-gray-500 hover:text-orange-500 transition-colors">
                         <i class="fab fa-linkedin text-4xl"></i>
                     </a>
-                    <a href="https://github.com/chikuku" target="_blank" class="text-gray-500 hover:text-orange-500 transition-colors">
+                    <a href="https://github.com/chikuku" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-gray-500 hover:text-orange-500 transition-colors">
                         <i class="fab fa-github text-4xl"></i>
                     </a>
-                    <a href="mailto:annichenyt@gmail.com" class="text-gray-500 hover:text-orange-500 transition-colors">
+                    <a href="mailto:annichenyt@gmail.com" aria-label="Email" class="text-gray-500 hover:text-orange-500 transition-colors">
                         <i class="fas fa-envelope text-4xl"></i>
                     </a>
                 </div>
@@ -527,14 +470,14 @@
     <!--=============== 頁尾 ===============-->
     <footer class="border-t border-gray-200 bg-white">
         <div class="container mx-auto px-6 py-6 text-center text-gray-500">
-            <p data-i18n-key="footer_text">&copy; 2024 Annie. 版權所有。</p>
+            <p data-i18n-key="footer_text">&copy; Annie Chen.</p>
         <!-- PayPal Button Script: Chinese-->
 
         </div>
         <div class="paypal-wrapper">
         <div id="paypal-container-ZEWMWM37KCTV8" class="paypal-inner"></div>
         </div>
-        <div id="paypal-container-ZEWMWM37KCTV8" class="paypal-center">
+        <div class="paypal-center">
             <script>
                 paypal.HostedButtons({
                     hostedButtonId: "ZEWMWM37KCTV8",
@@ -547,38 +490,66 @@
         document.addEventListener('DOMContentLoaded', () => {
             const translations = {
                 en: {
-                    doc_title: "Annie | Applied Data Scientist",
+                    hero_kicker: "ANNIE CHEN  /  PORTFOLIO",
+                    hero_work: "Explore case studies",
+                    hero_experience: "View experience",
+                    hero_side_title: "How I work",
+                    hero_side_1: "Understand the workflow",
+                    hero_side_2: "Design or build the change",
+                    hero_side_3: "Test it with the people who use it",
+                    about_caption: "A little wool-felt piece I made.",
+                    skill1a: "Requirements and business rules",
+                    skill1b: "Workflow and data mapping",
+                    skill1c: "Cross-functional design discussions",
+                    skill2a: "Python · SQL · PostgreSQL",
+                    skill2b: "REST APIs · EDI · n8n",
+                    skill2c: "Data validation and automation scripts",
+                    skill3a: "UAT planning and execution",
+                    skill3b: "Test data and issue triage",
+                    skill3c: "Process documentation and training",
+                    skill4a: "Web prototypes: Adobe XD · Bootstrap · Django",
+                    skill4b: "AI prototypes: Flowise · RAG",
+                    skill4c: "Reporting: Power BI · Tableau",
+                    case_intro: "Two examples of how I improve real workflows. The examples below use no customer data.",
+                    uat_label: "01 / WORKFLOW AUTOMATION",
+                    uat_title: "Automating UAT Ticket Creation",
+                    uat_desc: "I built a Python tool to create tickets for warehouse user acceptance testing. I kept a manual review step so I could check the details instead of trusting every generated ticket.",
+                    uat_step1: "Test inputs",
+                    uat_step2: "Generate tickets",
+                    uat_step3: "Review manually",
+                    uat_result: "About one-third less time spent creating tickets in my own workflow (estimate).",
+                    edi_label: "02 / SYSTEMS INTEGRATION",
+                    edi_title: "Mapping Warehouse Data for EDI",
+                    edi_desc: "I aligned requirements with U.S. operations and mapped internal warehouse location codes to the identifiers used in electronic data interchange (EDI). Multiple internal codes could map to one external ID.",
+                    edi_step1: "Internal codes",
+                    edi_step2: "Mapping rules",
+                    edi_step3: "External IDs",
+                    edi_result: "I owned the mapping and requirements alignment for the U.S. side.",
+                    data_label: "EARLIER DATA PROJECT",
+                    data_title: "Credit Rating Classification",
+                    data_desc: "I compared several classification models on a public dataset. Random forest performed best in my tests, with 81% accuracy.",
+                    doc_title: "Annie Chen | Systems Analysis &amp; Technical Delivery",
                     nav_about: "About",
                     nav_skills: "Skills",
-                    nav_projects: "Projects",
-                    nav_journey: "Journey",
+                    nav_projects: "Case Studies",
+                    nav_journey: "Experience",
                     nav_contact: "Contact",
                     nav_github_button: "GitHub",
-                    hero_greeting: "Hi, I'm <span class='accent-text'>Annie</span>",
-                    hero_subtitle: "Applied Data Scientist",
-                    hero_description: "I specialize in crafting end-to-end data solutions. My experience spans the entire project lifecycle, from data collection, cleansing, and analysis to model deployment on both cloud and on-premise infrastructures.",
+                    hero_greeting: "I turn operational needs into <span class='accent-text'>working software.</span>",
+                    hero_subtitle: "Systems Analysis · Integration · Technical Delivery",
+                    hero_description: "I work with users and IT teams to improve workflows, translate requirements into system changes, and build Python tools for repetitive work.",
                     about_title: "About Me",
-                    about_p1: "An enthusiastic and detail-oriented aspiring Data Engineer with a Master's degree in Information Technology and Management.",
-                    about_p2: "I possess a strong foundation in data analysis, database management, and cloud computing. I'm eager to apply my academic knowledge and project experience to contribute to a dynamic team and solve real-world data challenges.",
-                    about_exp: "Years Experience",
-                    about_projects: "Completed Projects",
-                    about_companies: "Companies Worked",
-                    about_cv_button: "Download CV",
-                    skills_title: "Professional Skills",
-                    skills_subtitle: "The technologies and tools I work with",
-                    skill_cat1_title: "Programming Languages",
-                    skill_cat2_title: "Machine Learning & AI",
-                    skill_cat3_title: "Data & Analytics",
-                    skill_cat4_title: "Infrastructure",
-                    projects_title: "Projects",
-                    projects_prof_title: "Professional Projects",
+                    about_p1: "I’m Annie, a Data Analyst at SMS InfoComm (Wistron). I help warehouse and repair teams clarify how their systems should work, then partner with IT on changes, integrations, and user acceptance testing.",
+                    about_p2: "I’m drawn to work where I can both shape the solution and build something myself. I’ve made web prototypes with Adobe XD, Bootstrap, and Django. As a founder, I researched customer needs and developed products for retail sale.",
+                    skills_title: "What I Work With",
+                    skills_subtitle: "The tools and practices I use to take a change from requirements to validation.",
+                    skill_cat1_title: "Systems Analysis",
+                    skill_cat2_title: "Integration &amp; Automation",
+                    skill_cat3_title: "Testing &amp; Delivery",
+                    skill_cat4_title: "Prototyping &amp; Reporting",
+                    projects_title: "Selected Case Studies",
                     projects_feat_title: "Featured Project",
-                    prof_proj1_title: "Credit Card User Credit Prediction",
-                    prof_proj1_desc: "Built, trained, and tuned supervised classification models to predict user credit ratings using a Kaggle dataset of 100k records. The project involved data preprocessing, EDA, and training multiple algorithms, with Random Forest selected as the best performer with 0.81 accuracy.",
-                    prof_proj2_title: "Placeholder Project Title",
-                    prof_proj2_desc: "This is a placeholder for your future project. You can edit this text to describe your work, the technologies used, and the outcomes achieved.",
-                    project_code_button: "Code",
-                    journey_title: "My Journey",
+                    journey_title: "Experience &amp; Education",
                     journey_education: "Education",
                     journey_experience: "Experience",
                     edu1_degree: "M.S. in Information Technology and Management",
@@ -596,55 +567,77 @@
                     chatbot_title: "Chat With My AI Assistant",
                     chatbot_subtitle: "I built this assistant from scratch to answer questions about my skills, projects, and experience. Ask it anything! (e.g., \"What databases do you know?\" or \"Tell me about your chatbot project.\")",
                     contact_title: "Get In Touch",
-                    contact_subtitle: "Have a project in mind? Let's connect!",
+                    contact_subtitle: "I’m interested in systems analysis, integration, and roles where I can help deliver working software.",
                     suggestion_title: "Not sure where to start? Try asking:",
                     suggestion1: "Tell me about yourself",
                     suggestion2: "What programming languages do you know?",
                     suggestion3: "Tell me about your credit card prediction project",
-                    footer_text: "© 2024 Annie. All Rights Reserved.",
+                    footer_text: "© Annie Chen.",
                     chat_placeholder: "Type your message here... (max 50 words)",
                     chat_error: "Sorry, I'm having some trouble right now. Please try again later.",
                     chat_word_limit_error: "Sorry, your message is too long. Please keep it under 50 words."
                 },
                 zh: {
-                    doc_title: "Annie | 應用資料科學家",
+                    hero_kicker: "ANNIE CHEN  /  作品集",
+                    hero_work: "看專案案例",
+                    hero_experience: "看工作經歷",
+                    hero_side_title: "我怎麼做",
+                    hero_side_1: "理解現有流程",
+                    hero_side_2: "設計或實作改動",
+                    hero_side_3: "和實際使用者一起驗證",
+                    about_caption: "這是我自己做的一件羊毛氈作品。",
+                    skill1a: "需求分析與商業規則",
+                    skill1b: "流程梳理與資料對照",
+                    skill1c: "與使用端及 IT 討論解法",
+                    skill2a: "Python · SQL · PostgreSQL",
+                    skill2b: "REST API · EDI · n8n",
+                    skill2c: "資料驗證與自動化腳本",
+                    skill3a: "UAT 規劃與執行",
+                    skill3b: "測試資料準備與問題釐清",
+                    skill3c: "流程文件與使用者培訓",
+                    skill4a: "網站原型：Adobe XD · Bootstrap · Django",
+                    skill4b: "AI 原型：Flowise · RAG",
+                    skill4c: "報表：Power BI · Tableau",
+                    case_intro: "兩個我改善實際工作流程的例子。下方內容不含客戶資料。",
+                    uat_label: "01 / 流程自動化",
+                    uat_title: "驗收測試建單自動化",
+                    uat_desc: "我用 Python 為倉儲的使用者驗收測試做了建單工具，並保留人工覆核，讓我能確認每張單的內容。",
+                    uat_step1: "測試資料",
+                    uat_step2: "產生工單",
+                    uat_step3: "人工覆核",
+                    uat_result: "估計我自己的建單時間縮短約三分之一。",
+                    edi_label: "02 / 系統整合",
+                    edi_title: "倉儲 EDI 資料對照",
+                    edi_desc: "我和美國營運團隊釐清需求，把內部倉儲位置代碼對照到電子資料交換（EDI）使用的識別碼。多個內部代碼可以對應到同一個外部識別碼。",
+                    edi_step1: "內部代碼",
+                    edi_step2: "對照規則",
+                    edi_step3: "外部識別碼",
+                    edi_result: "我負責美國端的需求對齊與代碼對照。",
+                    data_label: "早期資料專案",
+                    data_title: "信用評級分類",
+                    data_desc: "我用公開資料集比較了多種分類模型。隨機森林在我的測試中表現最好，準確率為 81%。",
+                    doc_title: "Annie Chen｜系統分析與技術交付",
                     nav_about: "關於我",
                     nav_skills: "技能",
-                    nav_projects: "專案",
+                    nav_projects: "案例",
                     nav_journey: "經歷",
                     nav_contact: "聯絡我",
                     nav_github_button: "GitHub",
-                    hero_greeting: "你好，我是 <span class='accent-text'>Annie</span>",
-                    hero_subtitle: "應用資料科學家 | Applied Data Scientist",
-                    hero_description: "我專精於打造端到端的數據解決方案。從資料收集、清理、分析，到機器學習模型的雲端或本地部署，我具備完整的實戰經驗。",
+                    hero_greeting: "我把營運需求，變成<span class='accent-text'>可以落地的軟體。</span>",
+                    hero_subtitle: "系統分析・系統整合・技術交付",
+                    hero_description: "我和使用者、IT 團隊一起改善流程，把需求轉成可實作的系統變更，也用 Python 把重複的工作自動化。",
                     about_title: "關於我",
-                    about_p1: "我有軟體工程師、資料分析以及創業的背景，曾在三間新創公司工作，培養了我快速學習、靈活面對挑戰的能力。\
-                        我的目標是將資料科學的熱情及知識轉化為可行的解決方案。",
-                    about_p2: "在商業策略方面，我協助公司從零開始打造軟體服務，涵蓋完整的產品生命週期——從前期的客戶訪談與需求分析、\
-                        市場研究、原型設計，到最終產品的開發與上線。憑藉提出受到客戶喜愛的解決方案，我成功為公司獲得兩項關鍵專案，並使客戶投資金額加倍。<br>\
-                        在軟體技術能力上，我熟悉機器學習的開發流程，能以Python進行資料處理以及模型訓練，並且具備將模型部署到雲端或本地伺服器上的經歷。\
-                        同時我也有網站後端的開發能力，曾以Django框架領導一項專案開發，完成包括單元測試、資料庫管理、異常偵測等服務，維持網站順暢運作。<br>\
-                        近期我則在探索 AI 代理人（AI Agents）的應用，並於本網站下方展示實作的一個聊範例。<br>\
-                        在個人特質上，我樂於嘗試新事物並樂於挑戰自己。工作之外我熱愛手作藝術，左側展示的圖示便是我以羊毛創作的作品之一。",
-                    about_exp: "年經驗",
-                    about_projects: "個已完成專案",
-                    about_companies: "間曾任職公司",
-                    about_cv_button: "下載履歷",
-                    skills_title: "專業技能",
-                    skills_subtitle: "我所熟悉的技術與工具",
-                    skill_cat1_title: "程式語言",
-                    skill_cat2_title: "機器學習 & AI",
-                    skill_cat3_title: "數據 & 分析",
-                    skill_cat4_title: "基礎設施",
-                    projects_title: "專案作品",
-                    projects_prof_title: "職業專案",
+                    about_p1: "我是 Annie，目前在 SMS InfoComm（Wistron）擔任資料分析師。我協助倉儲和維修團隊釐清系統應該怎麼運作，再和 IT 一起推進系統變更、整合與使用者驗收測試。",
+                    about_p2: "我喜歡能參與設計解法，也有空間親手做出東西的工作。我曾用 Adobe XD、Bootstrap 和 Django 做網站原型；創業時也做過客戶需求研究，並開發零售產品。",
+                    skills_title: "我用到的技能",
+                    skills_subtitle: "從釐清需求到驗證改動，我實際用到的方法和工具。",
+                    skill_cat1_title: "系統分析",
+                    skill_cat2_title: "整合與自動化",
+                    skill_cat3_title: "測試與交付",
+                    skill_cat4_title: "原型與報表",
+                    projects_title: "精選案例",
                     projects_feat_title: "特色專案",
-                    prof_proj1_title: "信用卡使用者信用預測",
-                    prof_proj1_desc: "使用 Kaggle 十萬筆記錄的資料集，建立、訓練並調優監督式分類模型，以預測使用者信用評級。專案涵蓋數據前處理、探索性資料分析(EDA)，並訓練了多種算法，最終以隨機森林達到最佳的0.81準確率。",
-                    prof_proj2_title: "專案標題（佔位）",
-                    prof_proj2_desc: "這是一個為您未來專案準備的佔位符。您可以編輯這段文字來描述您的工作內容、使用的技術以及達成的成果。",
-                    project_code_button: "程式碼",
-                    journey_title: "我的旅程",
+                    journey_title: "工作與教育經歷",
                     journey_education: "教育背景",
                     journey_experience: "工作經驗",
                     edu1_degree: "資訊技術與管理 碩士",
@@ -666,20 +659,20 @@
                     suggestion1: "介紹一下你自己",
                     suggestion2: "你會哪些程式語言？",
                     suggestion3: "聊聊你的信用卡預測專案",
-                    contact_subtitle: "有任何專案想法嗎？讓我們聊聊！",
-                    footer_text: "© 2025 Annie. 版權所有。",
+                    contact_subtitle: "我對系統分析、整合，以及能參與軟體落地的工作感興趣。",
+                    footer_text: "© Annie Chen.",
                     chat_placeholder: "在這裡輸入訊息... (最多 50 字)",
                     chat_error: "抱歉，我現在遇到了一些問題，請稍後再試。",
                     chat_word_limit_error: "抱歉，您的訊息太長了。請限制在 50 個字以內。"
                 }
             };
 
-            let currentLang = localStorage.getItem('lang') || 'zh';
+            let currentLang = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en';
 
             const setLanguage = (language) => {
                 currentLang = language;
                 localStorage.setItem('lang', currentLang);
-                document.documentElement.lang = language;
+                document.documentElement.lang = language === 'zh' ? 'zh-Hant' : 'en';
 
                 document.querySelectorAll('[data-i18n-key]').forEach(element => {
                     const key = element.getAttribute('data-i18n-key');
@@ -696,6 +689,9 @@
                 });
 
                 document.getElementById('lang-text').innerText = language === 'en' ? '中' : 'EN';
+            document.getElementById('lang-switcher').setAttribute('aria-label', language === 'en' ? 'Switch to Chinese' : '切換成英文');
+            const menuButton = document.getElementById('mobile-menu-button');
+            menuButton.setAttribute('aria-label', language === 'en' ? 'Toggle navigation' : '開關導覽選單');
 
                 const chatInput = document.getElementById('chat-input');
                 if (chatInput) {
@@ -873,8 +869,17 @@
 
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        const setMobileMenu = (open) => {
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenuButton.setAttribute('aria-expanded', String(open));
+        };
+        mobileMenuButton.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMobileMenu(false)));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                setMobileMenu(false);
+                mobileMenuButton.focus();
+            }
         });
     </script>
 
