@@ -91,133 +91,6 @@
             color: var(--text-color);
         }
 
-        /* --- 聊天機器人區塊樣式 (亮色主題) --- */
-        #chatbot-container {
-            max-width: 700px;
-            margin: auto;
-            height: 550px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column; 
-            background: var(--card-bg-color);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            overflow: hidden; 
-        }
-        .chat-messages {
-            flex-grow: 1;
-            padding: 1rem;
-            overflow-y: auto; 
-            display: flex;
-            flex-direction: column;
-        }
-        .message {
-            max-width: 80%;
-            padding: 0.75rem 1rem;
-            border-radius: 18px;
-            margin-bottom: 0.5rem;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-        .message.user {
-            background-color: var(--accent-color);
-            color: white;
-            align-self: flex-end; 
-            border-bottom-right-radius: 4px;
-        }
-        .message.bot {
-            background-color: #e5e7eb;
-            color: var(--text-color);
-            align-self: flex-start; 
-            border-bottom-left-radius: 4px;
-        }
-        .message.bot.error {
-            background-color: #fee2e2;
-            color: #b91c1c;
-        }
-        .message.bot.typing span {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--text-color);
-            margin: 0 2px;
-            animation: typing-animation 1.2s infinite ease-in-out;
-        }
-        .message.bot.typing span:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-        .message.bot.typing span:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-        @keyframes typing-animation {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1.0); }
-        }
-        .chat-input-form {
-            display: flex;
-            padding: 1rem;
-            border-top: 1px solid var(--border-color);
-            background-color: #f9fafb;
-        }
-        .chat-input {
-            flex-grow: 1;
-            padding: 0.75rem;
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            margin-right: 0.5rem;
-            font-size: 1rem;
-            background-color: var(--card-bg-color);
-            color: var(--text-color);
-            outline: none;
-            transition: border-color 0.3s;
-        }
-        .chat-input:focus {
-            border-color: var(--accent-color);
-        }
-        .send-btn {
-            background: var(--accent-color);
-            color: white;
-            transition: background-color 0.3s, opacity 0.3s;
-        }
-        .send-btn:hover {
-            background-color: #fb923c; /* orange-400 */
-        }
-        .send-btn:disabled {
-            background-color: #9ca3af; /* gray-400 */
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        .tech-tag {
-            background-color: #f3f4f6;
-            color: #4b5563;
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-        .hero-section {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background-color: var(--card-bg-color);
-        }
-        .suggestion-btn {
-            background-color: var(--card-bg-color);
-            border: 1px solid var(--border-color);
-            padding: 0.5rem 1rem;
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            color: var(--text-color);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .suggestion-btn:hover {
-            background-color: #f3f4f6; /* gray-100 */
-            border-color: #d1d5db; /* gray-300 */
-        }
         .paypal-wrapper {
             display: flex;
             justify-content: center;  /* 水平置中 */
@@ -230,7 +103,7 @@
             width: 100%;
         }
         
-        /* Portfolio layout; existing assistant styles are kept above. */
+        /* Portfolio layout */
         body { background: #fcfaf6; color: #1f2937; }
         .accent-text { color: #9a3815; }
         main section[id] { scroll-margin-top: 5rem; }
@@ -245,6 +118,18 @@
         .portfolio-panel { background: #fff; border: 1px solid #e9dfd6; border-radius: 1rem; box-shadow: 0 12px 34px #62462b0d; }
         .case-step { background: #f7eae1; color: #67321b; padding: .4rem .65rem; border-radius: .5rem; font-size: .84rem; font-weight: 600; }
         .case-result { background: #fcf5ee; border-left: 3px solid #9a3815; color: #573220; padding: .8rem 1rem; }
+        .grem-grid { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:2rem; align-items:start; }
+        .grem-diagram { padding:1.25rem; border:1px solid #e9dfd6; border-radius:.8rem; background:#fcfaf6; min-width:0; }
+        .grem-flow { display:grid; gap:.5rem; margin:0; }
+        .grem-node { border:1px solid #ddc9b8; background:#fff; border-radius:.5rem; padding:.7rem .8rem; line-height:1.45; text-align:center; overflow-wrap:anywhere; }
+        .grem-connector { color:#9a3815; text-align:center; font-weight:700; line-height:1; }
+        .grem-services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+        .grem-services .grem-node { background:#f4eee5; }
+        .grem-title { font-size:clamp(1.5rem,3vw,2rem); line-height:1.25; }
+        .grem-status { display:inline-block; color:#67321b; background:#f7eae1; padding:.35rem .7rem; border-radius:.5rem; font-size:.82rem; font-weight:600; }
+        .grem-grid > * { min-width:0; }
+        @media(max-width:767px) { .grem-grid { grid-template-columns:1fr; gap:1.5rem; } .grem-diagram { padding:.9rem; } }
+        @media(max-width:390px) { .grem-services { grid-template-columns:1fr; } }
         .timeline::before { left: 8px; }
         .timeline-dot { left: 8px; }
         a:focus-visible, button:focus-visible { outline: 3px solid #9a3815; outline-offset: 3px; }
@@ -257,9 +142,10 @@
     <header id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#home" class="text-2xl font-bold accent-text">Annie</a>
-            <div class="hidden md:flex items-center space-x-8">
+            <div class="hidden lg:flex items-center space-x-6">
                 <a href="#about" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_about">About</a>
                 <a href="#projects" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_projects">Case Studies</a>
+                <a href="#grem" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_grem">AI Project</a>
                 <a href="#skills" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_skills">Skills</a>
                 <a href="#qualification" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_journey">Experience</a>
                 <a href="#contact" class="text-gray-700 hover:text-orange-500 font-medium transition-colors" data-i18n-key="nav_contact">Contact</a>
@@ -269,10 +155,10 @@
                     <i class="fas fa-globe"></i>
                     <span id="lang-text">中</span>
                 </button>
-                <a href="https://github.com/chikuku" target="_blank" class="hidden md:block bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2 rounded-full transition-transform hover:scale-105" data-i18n-key="nav_github_button">
+                <a href="https://github.com/chikuku" target="_blank" rel="noopener noreferrer" class="hidden lg:block bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2 rounded-full transition-transform hover:scale-105" data-i18n-key="nav_github_button">
                     GitHub
                 </a>
-                <button type="button" id="mobile-menu-button" class="md:hidden text-2xl text-gray-800 ml-4" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
+                <button type="button" id="mobile-menu-button" class="lg:hidden text-2xl text-gray-800 ml-4" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -281,10 +167,11 @@
         <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4 space-y-2 border-t border-gray-200">
             <a href="#about" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_about">About</a>
             <a href="#projects" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_projects">Case Studies</a>
+            <a href="#grem" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_grem">AI Project</a>
             <a href="#skills" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_skills">Skills</a>
             <a href="#qualification" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_journey">Experience</a>
             <a href="#contact" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_contact">Contact</a>
-            <a href="https://github.com/chikuku" target="_blank" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_github_button">GitHub</a>
+            <a href="https://github.com/chikuku" target="_blank" rel="noopener noreferrer" class="block text-gray-700 hover:text-orange-500 py-2" data-i18n-key="nav_github_button">GitHub</a>
         </div>
     </header>
 
@@ -293,7 +180,7 @@
             <div class="portfolio-shell grid lg:grid-cols-3 gap-10 items-center">
                 <div class="lg:col-span-2">
                     <p class="portfolio-kicker mb-4" data-i18n-key="hero_kicker">ANNIE CHEN  /  PORTFOLIO</p>
-                    <h1 class="portfolio-title text-gray-900" data-i18n-key="hero_greeting">From operational needs to <span class='accent-text'>working software</span></h1>
+                    <h1 class="portfolio-title text-gray-900" ><span data-i18n-key="hero_greeting_prefix">From operational needs to </span><span class="accent-text" data-i18n-key="hero_greeting_accent">working software</span></h1>
                     <p class="mt-6 font-semibold text-xl text-gray-800" data-i18n-key="hero_subtitle">Systems Analysis · Integration · Technical Delivery</p>
                     <p class="mt-4 text-lg text-gray-700 max-w-2xl" data-i18n-key="hero_description">I work with operations and IT teams to define system requirements, design data integrations, and build tools that reduce manual work. I stay involved through testing to make sure the change fits the way people work.</p>
                     <div class="mt-8 flex flex-wrap gap-3">
@@ -379,19 +266,46 @@
             </div>
         </section>
 
-        <section id="Featured projects" class="py-20">
-            <div class="container mx-auto px-6">        
-                <!-- Featured Project -->
-                <h2 class="text-2xl font-bold text-gray-800 mb-4" data-i18n-key="projects_feat_title">Feature Project 特色專案</h2>
-                <div id="chatbot" class="bg-white p-8 rounded-lg shadow-xl">
-                    <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-4" data-i18n-key="chatbot_title">Chat With AI</h2>
-                    <p class="text-center text-gray-500 mb-8 max-w-3xl mx-auto" data-i18n-key="chatbot_subtitle">
-                        這個助理是我從零開始打造的，它能回答關於我的技能、專案和經歷的問題。試著問問它吧！（例如：「你會哪些資料庫？」或「介紹一下你的聊天機器人專案。」）
-                    </p>
-                    <div id="chatbot-container">
-                        <!-- Chatbot UI will be injected here by JavaScript -->
+        <section id="grem" class="py-14 md:py-20" aria-labelledby="grem-heading">
+            <div class="portfolio-shell">
+                <article class="portfolio-panel p-6 md:p-8">
+                    <p class="portfolio-kicker mb-3" data-i18n-key="grem_kicker">PERSONAL PROJECT / AI ENGINEERING</p>
+                    <h2 id="grem-heading" class="grem-title font-bold text-gray-900 mb-3" data-i18n-key="grem_title">Grem — AI Portfolio Assistant</h2>
+                    <p class="grem-status mb-4" data-i18n-key="grem_status">Archived prototype · Live chat retired</p>
+                    <p class="text-gray-700 mb-6 max-w-3xl" data-i18n-key="grem_intro">I built Grem to explore how a static portfolio can communicate with an LLM-powered backend. The prototype connected a JavaScript interface to an API proxy and a retrieval-augmented AI workflow.</p>
+                    <div class="grem-grid">
+                        <figure class="grem-diagram">
+                            <h3 class="font-semibold text-gray-900 mb-4" data-i18n-key="grem_arch">Original system architecture</h3>
+                            <div class="grem-flow">
+                                <div class="grem-node" data-i18n-key="grem_browser">Browser · JavaScript UI</div>
+                                <div class="grem-connector" aria-hidden="true">↕</div>
+                                <div class="grem-node" data-i18n-key="grem_proxy">API proxy · Cloudflare Worker</div>
+                                <div class="grem-connector" aria-hidden="true">↕</div>
+                                <div class="grem-node" data-i18n-key="grem_backend">Backend API · Flowise / RAG</div>
+                                <div class="grem-connector" aria-hidden="true">↙ &nbsp; ↘</div>
+                                <div class="grem-services">
+                                    <div class="grem-node" data-i18n-key="grem_db">PostgreSQL · chat history</div>
+                                    <div class="grem-node" data-i18n-key="grem_llm">OpenAI API · model generation</div>
+                                </div>
+                            </div>
+                            <figcaption class="text-sm text-gray-600 mt-4" data-i18n-key="grem_caption">Conceptual reconstruction from the original project documentation. Backend deployment and database status have not been reverified.</figcaption>
+                        </figure>
+                        <div class="space-y-5">
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-2" data-i18n-key="grem_role">What I built</h3>
+                                <p class="text-gray-700" data-i18n-key="grem_role_text">Built the chat interface and JSON request/response flow; used a Cloudflare Worker as a proxy to keep model credentials out of browser-side code; integrated Flowise with the OpenAI API.</p>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-2" data-i18n-key="grem_tradeoff">Engineering reflection</h3>
+                                <p class="text-gray-700" data-i18n-key="grem_tradeoff_text">A public AI demo adds maintenance and abuse risks. This portfolio now documents the prototype without sending chat requests. Any future relaunch should verify the backend, enforce server-side limits, and review credential handling.</p>
+                            </div>
+                            <ul class="flex flex-wrap gap-2" aria-label="Technologies / 技術">
+                                <li class="case-step">JavaScript</li><li class="case-step">REST API</li><li class="case-step">Cloudflare Worker</li><li class="case-step">Flowise</li><li class="case-step">RAG</li><li class="case-step">OpenAI API</li><li class="case-step">PostgreSQL</li>
+                            </ul>
+                            <p class="text-sm text-gray-600" data-i18n-key="grem_note">Removing the interface does not confirm that the old backend is offline.</p>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 
@@ -414,7 +328,7 @@
                                     <div class="timeline-dot h-4 w-4 rounded-full top-1"></div>
                                     <h4 class="font-bold text-lg text-gray-800" data-i18n-key="edu2_degree">B.B.A.大數據與管理 學士</h4>
                                     <p class="text-orange-500" data-i18n-key="edu2_school"></p>
-                                    <p class="text-sm text-gray-500 mt-1">2018 Graduated </p>
+                                    <p class="text-sm text-gray-500 mt-1" data-i18n-key="edu2_date">2018 · Graduated</p>
                                 </div>
                             </div>
                         </div>
@@ -528,14 +442,16 @@
                     data_label: "EARLIER DATA PROJECT",
                     data_title: "Credit Rating Classification",
                     data_desc: "I evaluated several classification models on a public dataset. Random forest performed best in my tests, with 81% accuracy.",
-                    doc_title: "Annie Chen | Systems Analysis &amp; Technical Delivery",
+                    doc_title: "Annie Chen | Systems Analysis & Technical Delivery",
                     nav_about: "About",
+                    nav_grem: "AI Project",
                     nav_skills: "Skills",
                     nav_projects: "Case Studies",
                     nav_journey: "Experience",
                     nav_contact: "Contact",
                     nav_github_button: "GitHub",
-                    hero_greeting: "From operational needs to <span class='accent-text'>working software</span>",
+                    hero_greeting_prefix: "From operational needs to ",
+                    hero_greeting_accent: "working software",
                     hero_subtitle: "Systems Analysis · Integration · Technical Delivery",
                     hero_description: "I work with operations and IT teams to define system requirements, design data integrations, and build tools that reduce manual work. I stay involved through testing to make sure the change fits the way people work.",
                     about_title: "About Me",
@@ -544,12 +460,11 @@
                     skills_title: "Core Capabilities",
                     skills_subtitle: "Systems analysis, integration, and validation, supported by hands-on prototyping and automation.",
                     skill_cat1_title: "Systems Analysis",
-                    skill_cat2_title: "Integration &amp; Automation",
-                    skill_cat3_title: "Testing &amp; Delivery",
-                    skill_cat4_title: "Prototyping &amp; Reporting",
+                    skill_cat2_title: "Integration & Automation",
+                    skill_cat3_title: "Testing & Delivery",
+                    skill_cat4_title: "Prototyping & Reporting",
                     projects_title: "Selected Case Studies",
-                    projects_feat_title: "Featured Project",
-                    journey_title: "Experience &amp; Education",
+                    journey_title: "Experience & Education",
                     journey_education: "Education",
                     journey_experience: "Experience",
                     edu1_degree: "M.S. in Information Technology and Management",
@@ -564,18 +479,26 @@
                     work1_company: "St Technology LLC - TX, USA",
                     work2_role: "Data Scientist",
                     work2_company: "Edony AI Inc. - Taiwan",
-                    chatbot_title: "Chat With My AI Assistant",
-                    chatbot_subtitle: "I built this assistant from scratch to answer questions about my skills, projects, and experience. Ask it anything! (e.g., \"What databases do you know?\" or \"Tell me about your chatbot project.\")",
                     contact_title: "Get In Touch",
                     contact_subtitle: "I’m interested in roles that combine systems analysis with hands-on delivery, especially where better software can make everyday work easier.",
-                    suggestion_title: "Not sure where to start? Try asking:",
-                    suggestion1: "Tell me about yourself",
-                    suggestion2: "What programming languages do you know?",
-                    suggestion3: "Tell me about your credit card prediction project",
                     footer_text: "© Annie Chen.",
-                    chat_placeholder: "Type your message here... (max 50 words)",
-                    chat_error: "Sorry, I'm having some trouble right now. Please try again later.",
-                    chat_word_limit_error: "Sorry, your message is too long. Please keep it under 50 words."
+                    grem_kicker: "PERSONAL PROJECT / AI ENGINEERING",
+                    grem_title: "Grem — AI Portfolio Assistant",
+                    grem_status: "Archived prototype · Live chat retired",
+                    grem_intro: "I built Grem to explore how a static portfolio can communicate with an LLM-powered backend. The prototype connected a JavaScript interface to an API proxy and a retrieval-augmented AI workflow.",
+                    grem_arch: "Original system architecture",
+                    grem_browser: "Browser · JavaScript UI",
+                    grem_proxy: "API proxy · Cloudflare Worker",
+                    grem_backend: "Backend API · Flowise / RAG",
+                    grem_db: "PostgreSQL · chat history",
+                    grem_llm: "OpenAI API · model generation",
+                    grem_caption: "Conceptual reconstruction from the original project documentation. Backend deployment and database status have not been reverified.",
+                    grem_role: "What I built",
+                    grem_role_text: "Built the chat interface and JSON request/response flow; used a Cloudflare Worker as a proxy to keep model credentials out of browser-side code; integrated Flowise with the OpenAI API.",
+                    grem_tradeoff: "Engineering reflection",
+                    grem_tradeoff_text: "A public AI demo adds maintenance and abuse risks. This portfolio now documents the prototype without sending chat requests. Any future relaunch should verify the backend, enforce server-side limits, and review credential handling.",
+                    grem_note: "Removing the interface does not confirm that the old backend is offline.",
+                    edu2_date: "2018 · Graduated",
                 },
                 zh: {
                     hero_kicker: "ANNIE CHEN  /  作品集",
@@ -618,12 +541,14 @@
                     data_desc: "我使用公開資料集評估多種分類模型。隨機森林在這次測試中表現最佳，準確率為 81%。",
                     doc_title: "Annie Chen｜系統分析與技術交付",
                     nav_about: "關於我",
+                    nav_grem: "AI 專案",
                     nav_skills: "技能",
                     nav_projects: "案例",
                     nav_journey: "經歷",
                     nav_contact: "聯絡我",
                     nav_github_button: "GitHub",
-                    hero_greeting: "從營運需求到<span class='accent-text'>軟體落地</span>",
+                    hero_greeting_prefix: "從營運需求到",
+                    hero_greeting_accent: "軟體落地",
                     hero_subtitle: "系統分析・系統整合・技術交付",
                     hero_description: "我與營運和 IT 團隊合作，定義系統需求、規劃資料整合，並開發工具減少人工操作。我也參與驗收測試，確認改動符合現場的工作流程。",
                     about_title: "關於我",
@@ -636,7 +561,6 @@
                     skill_cat3_title: "測試與交付",
                     skill_cat4_title: "原型與報表",
                     projects_title: "精選案例",
-                    projects_feat_title: "特色專案",
                     journey_title: "工作與教育經歷",
                     journey_education: "教育背景",
                     journey_experience: "工作經驗",
@@ -652,32 +576,41 @@
                     work1_company: "ST Technology LLC （美國）",
                     work2_role: "應用資料科學家",
                     work2_company: "豆沙科技股份有限公司（台灣）",
-                    chatbot_title: "與 AI 助理Grem 聊天",
-                    chatbot_subtitle: "此機器人採用Flowise作為協調LLM架構之工具，連接包含RAG資料庫與OpenAI來實現客製化回應功能。",
                     contact_title: "聯絡我",
-                    suggestion_title: "Not sure where to start? Try asking:",
-                    suggestion1: "介紹一下你自己",
-                    suggestion2: "你會哪些程式語言？",
-                    suggestion3: "聊聊你的信用卡預測專案",
                     contact_subtitle: "我期待有機會同時參與系統分析與軟體交付，尤其是能透過軟體改善日常工作流程的專案。",
                     footer_text: "© Annie Chen.",
-                    chat_placeholder: "在這裡輸入訊息... (最多 50 字)",
-                    chat_error: "抱歉，我現在遇到了一些問題，請稍後再試。",
-                    chat_word_limit_error: "抱歉，您的訊息太長了。請限制在 50 個字以內。"
+                    grem_kicker: "個人專案 / AI 工程",
+                    grem_title: "Grem — AI 作品集助理",
+                    grem_status: "封存原型・已移除即時聊天",
+                    grem_intro: "我開發 Grem，探索靜態作品集如何與大型語言模型的後端服務通訊。原型將 JavaScript 前端、API 代理及檢索增強生成（RAG）流程串接起來。",
+                    grem_arch: "原始系統架構",
+                    grem_browser: "瀏覽器・JavaScript 介面",
+                    grem_proxy: "API 代理・Cloudflare Worker",
+                    grem_backend: "後端 API・Flowise / RAG",
+                    grem_db: "PostgreSQL・聊天紀錄",
+                    grem_llm: "OpenAI API・模型生成",
+                    grem_caption: "依原始專案文件重建的概念架構；尚未重新驗證後端部署與資料庫狀態。",
+                    grem_role: "我的實作",
+                    grem_role_text: "開發聊天介面與 JSON 請求及回應流程，使用 Cloudflare Worker 作為代理，避免將模型憑證置於瀏覽器端程式碼，並串接 Flowise 與 OpenAI API。",
+                    grem_tradeoff: "工程反思",
+                    grem_tradeoff_text: "公開 AI 展示會增加維護與濫用風險。目前作品集以文件呈現原型，不再送出聊天請求。未來重新啟用前，應確認後端狀態、設定伺服器端使用限制，並檢查憑證管理。",
+                    grem_note: "移除前端介面不代表舊後端已停止運作。",
+                    edu2_date: "2018 年畢業",
                 }
             };
 
-            let currentLang = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en';
+            let currentLang = 'en';
+            try { if (localStorage.getItem('lang') === 'zh') currentLang = 'zh'; } catch (_) { /* storage may be unavailable */ }
 
             const setLanguage = (language) => {
                 currentLang = language;
-                localStorage.setItem('lang', currentLang);
+                try { localStorage.setItem('lang', currentLang); } catch (_) { /* storage may be unavailable */ }
                 document.documentElement.lang = language === 'zh' ? 'zh-Hant' : 'en';
 
                 document.querySelectorAll('[data-i18n-key]').forEach(element => {
                     const key = element.getAttribute('data-i18n-key');
                     if (translations[language][key]) {
-                        element.innerHTML = translations[language][key];
+                        element.textContent = translations[language][key];
                     }
                 });
                 
@@ -689,14 +622,10 @@
                 });
 
                 document.getElementById('lang-text').innerText = language === 'en' ? '中' : 'EN';
-            document.getElementById('lang-switcher').setAttribute('aria-label', language === 'en' ? 'Switch to Chinese' : '切換成英文');
-            const menuButton = document.getElementById('mobile-menu-button');
-            menuButton.setAttribute('aria-label', language === 'en' ? 'Toggle navigation' : '開關導覽選單');
+                document.getElementById('lang-switcher').setAttribute('aria-label', language === 'en' ? 'Switch to Chinese' : '切換成英文');
+                const menuButton = document.getElementById('mobile-menu-button');
+                menuButton.setAttribute('aria-label', language === 'en' ? 'Toggle navigation' : '開關導覽選單');
 
-                const chatInput = document.getElementById('chat-input');
-                if (chatInput) {
-                    chatInput.placeholder = translations[language].chat_placeholder;
-                }
             };
 
             document.getElementById('lang-switcher').addEventListener('click', () => {
@@ -706,159 +635,6 @@
             
             setLanguage(currentLang);
 
-            // --- CHATBOT LOGIC ---
-            const PROXY_URL = "https://icy-flowise-01.annichenyt.workers.dev";
-            const chatbotContainer = document.getElementById('chatbot-container');
-            let chatHistory = [];
-
-            function renderChatbot() {
-                chatbotContainer.innerHTML = `
-                    <div class="chat-messages" id="chat-messages">
-                        <div id="chat-suggestions" class="p-4 text-center m-auto">
-                            <h4 class="text-gray-600 font-semibold mb-3" data-i18n-key="suggestion_title">${translations[currentLang].suggestion_title}</h4>
-                            <div class="flex flex-wrap justify-center gap-2">
-                                <button class="suggestion-btn" data-i18n-key="suggestion1">${translations[currentLang].suggestion1}</button>
-                                <button class="suggestion-btn" data-i18n-key="suggestion2">${translations[currentLang].suggestion2}</button>
-                                <button class="suggestion-btn" data-i18n-key="suggestion3">${translations[currentLang].suggestion3}</button>
-                            </div>
-                        </div>
-                    </div>
-                    <form class="chat-input-form" id="chat-form">
-                        <div class="flex-grow">
-                            <input type="text" id="chat-input" class="chat-input w-full" placeholder="${translations[currentLang].chat_placeholder}" autocomplete="off">
-                            <div id="counter-container" class="text-right text-xs text-gray-500 mt-1 pr-2" style="display: none;">
-                                <span id="char-counter">150</span>
-                                <span data-i18n-key="chars_remaining">${translations[currentLang].chars_remaining}</span>
-                            </div>
-                        </div>
-                        <button type="submit" class="send-btn w-11 h-11 rounded-full flex items-center justify-center transition-transform hover:scale-105 ml-2 self-end mb-1 flex-shrink-0"><i class="fas fa-paper-plane"></i></button>
-                    </form>
-                `;
-                
-                const chatInput = document.getElementById('chat-input');
-                const charCounter = document.getElementById('char-counter');
-                const counterContainer = document.getElementById('counter-container');
-                const sendBtn = document.getElementById('chat-form').querySelector('.send-btn');
-                const chatForm = document.getElementById('chat-form');
-                const MAX_CHARS = 50;
-
-                chatInput.addEventListener('input', () => {
-                    const message = chatInput.value;
-                    
-                    if (message === '') {
-                        counterContainer.style.display = 'none';
-                        sendBtn.disabled = false;
-                        return;
-                    }
-                    
-                    counterContainer.style.display = 'block';
-                    const charCount = message.length;
-                    const remaining = MAX_CHARS - charCount;
-
-                    charCounter.textContent = remaining;
-                    sendBtn.disabled = remaining < 0;
-
-                    if (remaining < 0) {
-                        counterContainer.classList.add('text-red-500');
-                        counterContainer.classList.remove('text-gray-500');
-                    } else if (remaining <= 20) {
-                        counterContainer.classList.add('text-red-500');
-                        counterContainer.classList.remove('text-gray-500');
-                    } else {
-                        counterContainer.classList.remove('text-red-500');
-                        counterContainer.classList.add('text-gray-500');
-                    }
-                });
-
-                chatForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const message = chatInput.value.trim();
-                    
-                    if (!message || sendBtn.disabled) {
-                        return;
-                    }
-
-                    addMessage(message, 'user');
-                    chatInput.value = '';
-                    chatInput.dispatchEvent(new Event('input'));
-                    
-                    showTypingIndicator();
-
-                    try {
-                        const response = await sendMessageToProxy(message);
-                        removeTypingIndicator();
-                        addMessage(response.text, 'bot');
-                    } catch (error) {
-                        removeTypingIndicator();
-                        console.error("Error communicating with the proxy:", error);
-                        addMessage(translations[currentLang].chat_error, 'bot', true);
-                    }
-                });
-                
-                document.querySelectorAll('.suggestion-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        chatInput.value = btn.innerText;
-                        chatForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-                    });
-                });
-            }
-
-            function addMessage(text, type, isError = false) {
-                const chatMessages = document.getElementById('chat-messages');
-                const suggestions = document.getElementById('chat-suggestions');
-                if (suggestions) {
-                    suggestions.remove();
-                }
-
-                const msg = document.createElement('div');
-                msg.classList.add('message', type);
-                if (isError) {
-                    msg.classList.add('error');
-                }
-                msg.textContent = text;
-                chatMessages.appendChild(msg);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }
-
-            function showTypingIndicator() {
-                const chatMessages = document.getElementById('chat-messages');
-                if (document.getElementById('typing-indicator')) return;
-                const indicator = document.createElement('div');
-                indicator.id = 'typing-indicator';
-                indicator.classList.add('message', 'bot', 'typing');
-                indicator.innerHTML = `<span></span><span></span><span></span>`;
-                chatMessages.appendChild(indicator);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }
-
-            function removeTypingIndicator() {
-                const indicator = document.getElementById('typing-indicator');
-                if (indicator) indicator.remove();
-            }
-            
-            async function sendMessageToProxy(message) {
-                const response = await fetch(PROXY_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        question: message,
-                        overrideConfig: { history: chatHistory },  
-                    }),
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const data = await response.json();
-                
-                chatHistory.push({ type: 'human', message: message });
-                chatHistory.push({ type: 'ai', message: data.text });
-                
-                return data;
-            }
-
-            renderChatbot();
         });
 
         const navbar = document.getElementById('navbar');

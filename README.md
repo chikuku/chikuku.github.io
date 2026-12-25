@@ -1,70 +1,38 @@
-# Annie's Personal Portfolio Website
+# Annie Whimsy Stack
 
-Welcome! This site showcases my working experience and my love for turning whimsical ideas into real-world products from 0 to 1.
-It’s a static-first website with an embedded, LLM-powered AI chatroom. The site shows how I connect market/user research, data analysis, and lean AI prototypes before scaling to production. 
+A bilingual, static-first portfolio showcasing systems analysis, integration, Python automation, technical delivery and personal prototypes.
 
-**[➡️ Visit the My Webiste: AnnieWhimsyStack.com](https://chikuku.github.io)**
+[Production portfolio](https://anniewhimsystack.com/)
 
----
+## Portfolio v2.0.1 — Grem prototype retirement
 
-## Project Overview
-This portfolio showcases my skills and project experience for employers and collaborators. It’s an ongoing site that I update regularly with new case studies and demos. It also serves as a living lab where I explore and demonstrate applications built with the latest AI/LLM tools. I wish the work on delivered ML end to end—from product and connecting ideas can inspire people who also passionate with build applications.
+The portfolio retains the Grem AI Portfolio Assistant as an engineering case study, rather than an interactive chatroom. Its input, conversation state and browser-side API requests have been removed. Neither the former proxy URL nor model credentials are required by the new case study.
 
-## Key Features
-
-* **Interactive AI Assistant Chatbot**: An intelligent chatbot built with Flowise and powered by the OpenAI API, capable of understanding natural language and providing relevant information.
-* **Bilingual (English/Chinese) Support**: Client-side i18n (internationalization) implemented with JavaScript, allowing visitors to switch languages seamlessly.
-* **Responsive Web Design (RWD)**: Ensures a consistent and optimal viewing experience across desktops, tablets, and mobile devices.
-* **Secure API Key Management**: Utilizes a Cloudflare Worker as a secure proxy server to protect backend API keys from being exposed on the frontend.
-
-**Website Overview**
+### Original prototype architecture (historical)
 
 ```mermaid
-flowchart TB
-  %% Top-to-Bottom overview
-  User([User Browser])
-  CF[Cloudflare: DNS + Proxy + CDN]
-
-  subgraph Site[Website: GitHub Pages]
-    direction TB
-    Pages[Static Pages: hero, projects, contact]
-    ChatUI[Chatbot UI: /chat embedded widget]
-  end
-
-  %% Static delivery: edge -> static pages
-  User --> CF
-  CF --> Pages
-  CF --> ChatUI
-
-  %% Chatbot path: UI -> Cloudflare Worker -> Private_Server
-  CFWorker[Cloudflare Worker: secure API proxy]
-  Private_Server[Private_Server: Backend API]
-  ChatUI -->|HTTPS /api/*| CFWorker
-  CFWorker --> Private_Server
+flowchart TD
+  UI["Browser / JavaScript UI"] <--> Worker["Cloudflare Worker / API proxy"]
+  Worker <--> API["Backend API / Flowise + RAG"]
+  API <--> DB["PostgreSQL / chat history"]
+  API <--> LLM["OpenAI API"]
 ```
 
-**LLM AI Chatbot Data Flow**
+The original documentation describes these components; current backend hosting, database status and security controls have not been reverified. The architecture is illustrative, not a live endpoint. The proxy was intended to keep backend credentials out of browser code; this is not proof of authentication or rate limiting.
 
-```mermaid
-flowchart LR
-  %% direction: Left-to-Right or top-to-bottom: "flowchart TB"
-  User([User])
-  CF[Cloudflare Proxy / CDN]
+### Current site
 
-  subgraph Private_server[VM in Private Data Center: Server + DB]
-    direction TB
-    API[Backend API / Server]
-    Flowise[Flowise LLM Orchestrator + RAG]
-    DB[(PostgreSQL: Chat History)]
-    API --> Flowise
-    Flowise <--> DB
-  end
+- Static HTML with CSS and JavaScript; no chat backend calls.
+- English and Traditional Chinese switching, responsive layouts and keyboard navigation.
+- Existing professional cases, experience and visual identity remain.
+- Tailwind browser CDN, Google Fonts, Font Awesome and the existing PayPal widget remain separate third-party dependencies. Review or replace them in a later hardening pass.
 
-  OpenAI[(OpenAI API)]
+### Security and restoration
 
-  %% 外層資料流
-  User --> CF --> API
-  Flowise <--> OpenAI
-  API --> CF --> User
+Retiring the frontend does not disable the former Worker, Flowise deployment, database or OpenAI API credentials. Review those services independently; check usage and rotate or revoke unused keys. Do not restore a public live demo until the backend and server-side request limits are verified.
 
-```
+Previous chat code is preserved in Git history. Restore only after reviewing old configuration and replacing credentials as needed. Never put secret keys in frontend code or commit history.
+
+### Local preview
+
+Open `index.html` in a browser, or run `python -m http.server 8000` in the repository directory and visit `http://localhost:8000`. Network access is needed for existing CDN assets. No backend is required for the Grem case study.
